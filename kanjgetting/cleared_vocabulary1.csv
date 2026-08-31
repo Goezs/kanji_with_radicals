@@ -711,7 +711,7 @@ Kanji,Meaning,Radicals,Sound
 使用,use,Use + Task,しよう
 用いる,to use,Task,もち
 器用,skillful,Container + Task,きよう
-採用,use,Gather + Task,さいよう
+採用,use; adoption,Gather + Task,さいよう
 作用,action,Make + Task,さよう
 雇用,employment,Employ + Task,こよう
 代用,substitution,Substitute + Task,だいよう
@@ -3053,7 +3053,7 @@ Kanji,Meaning,Radicals,Sound
 骨折,bone fracture,Bone + Fold,こっせつ
 露骨,open,Expose + Bone,ろこつ
 拳骨,(clenched) fist,Fist + Bone,げんこつ
-頑張る,to persevere,Stubborn + Stretch,
+頑張る,to persevere,Stubborn + Stretch,がんば
 頑張れ,hang in there,Stubborn + Stretch,がんば
 折る,to break,Fold,お
 折れる,to break,Fold,お
@@ -3953,7 +3953,7 @@ Kanji,Meaning,Radicals,Sound
 閉まる,to be shut,Close,し
 惑う,to get lost,Misguided,まど
 麻酔,anaesthesia,Hemp + Drunk,ますい
-普段,usual,Normal + Steps,
+普段,usual,Normal + Steps,ふだん
 健康,health,Healthy + Health,けんこう
 剛健,vigour,Sturdy + Healthy,ごうけん
 長靴,leather boots,Long + Shoes,ながぐつ
@@ -5165,7 +5165,7 @@ Kanji,Meaning,Radicals,Sound
 携帯,carrying ,Portable + Belt,けいたい
 散る,to fall ,Scatter,ち
 閑散,deserted ,Leisure + Scatter,かんさん
-採る,to adopt ,Gather,と
+採る,"to adopt (a method,etc)",Gather,と
 吹き込む,to blow in ,Blow + Crowded,ふこ
 踏み込む,to step into ,Step + Crowded,ふこ
 飼う,to keep ,Domesticate,か
