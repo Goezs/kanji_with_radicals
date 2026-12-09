@@ -1,107 +1,84 @@
+# Kanji with Radicals
+
+A Python-based, Anki-style flashcard study tool for learning Japanese **kanji, radicals, and vocabulary** in Google Colab. It renders question and answer cards using `matplotlib` with a dark theme and the **Noto Sans JP** font, letting you drill symbols step by step.
+
+## Preview
+
+### Question Card
 ![Question Card](/showed_question.png)
 
-# Answer:
-
+### Answer Card
 ![Answer Card](/showed_answer.png)
 
-# Welcome !!
+---
 
-## One form to put to work the python code is.
+## How It Works
 
-1. Open google colab
+When you start a session with `kanji_anki.initiate_game()`, you can customize your study round:
 
-2. Open a new notebook
+- **Radical / Complexity Filter (`0`–`5`):**
+  - `0`: Basic sounds that make kanjies (`basic_symbols.csv`)
+  - `1`: Radicals (some are also kanjies)
+  - `2`: Kanjies made with radicals
+  - `3`: Kanjies made with kanjies of filter 2
+  - `4`: Kanjies made with kanjies of filter 3
+  - `5` *(default)*: Vocabulary made based on all kanjies
+- **Study Modalities (for Filter `5`):**
+  - `0`: **Learning mode** — shows the kanji
+  - `1`: **Sound mode** — shows only the sound
+  - `2`: **Meaning mode** — shows only the meaning
+- **Random State & Skipping:** Set a specific `random_state` to reproduce a study sequence, and optionally skip a number of symbols you have already learned.
 
-3. (Optional) Create a text code cell
+During a round:
+- `make_round()` displays the next question card. Optional parameters:
+  - `left_symbols=True` — prints how many symbols remain in the round.
+  - `loading_square=True` — draws a progress square in the bottom-right corner on each run.
+- `solution` displays the answer card (kanji, radicals, meaning, and sound).
 
-   There copy the code "# Your number of kanjies you have learn are: 0"
+---
 
-    The idea is that in the right part, How much kanjies or symbols have been learned is descripted
-    It is manually... Sooooo..... just sum to the last number the quantity learned today !
+## Guide: Replicating in Google Colab
 
-5. Create the second text code cell. Yes, there is a second (and possibly a third one)
+You can also use the ready-to-run notebook [colab_example.ipynb](/colab_example.ipynb) in this repository, or set it up manually in Google Colab with the steps below:
 
-  There copy the code "## Launch effects"
+1. **Open Google Colab** and create a **New Notebook**.
+2. **Connect to a runtime** (click **Connect** in the top-right corner).
+3. *(Optional)* Add a **Text cell** to track your progress manually:
+   ```markdown
+   # Your number of kanjies you have learned: 0
+   ```
+   *(Update this number as you learn more symbols.)*
 
-6. Create a normal code cell
+4. Add a **Text cell** for the setup section:
+   ```markdown
+   ## Launch effects
+   ```
 
-   There copy the code :
-
-  (A little late, but in any code don't copy the quatiation marks '"')
-
-  
-  ```
+5. Add a **Code cell** to clone the repository, install the Japanese font, and import `kanji_anki`:
+   ```python
    !git clone https://github.com/Goezs/kanji_with_radicals
-  !cp "/content/kanji_with_radicals/JP_FONTS_test/static/NotoSansJP-Regular.ttf" "/usr/share/fonts/truetype/humor-sans"
-  from kanji_with_radicals import kanji_anki
-  
-  ```
-  
-8.  Create another normal code cell
-   
-  There copy the code :
+   !cp "/content/kanji_with_radicals/JP_FONTS_test/static/NotoSansJP-Regular.ttf" "/usr/share/fonts/truetype/humor-sans"
+   from kanji_with_radicals import kanji_anki
+   ```
 
-  ```
-  particles_box = kanji_anki.initiate_game()
-  ```
+6. Add a **Code cell** to initialize the game and follow the interactive prompts:
+   ```python
+   particles_box = kanji_anki.initiate_game()
+   ```
 
-9.  Create THE THIRD text code cell.
+7. Add a **Text cell** for the study loop:
+   ```markdown
+   ## The matter
+   ```
 
-    There copy the code "## The matter"
+8. Add a **Code cell** to show the next question card:
+   ```python
+   particles_box.make_round(left_symbols=True, loading_square=True)
+   ```
 
-10.  Create another normal code cell
-   
-  There copy the code :
+9. Add a **Code cell** to reveal the answer card:
+   ```python
+   particles_box.solution
+   ```
 
-  ```
-  particles_box.make_round(left_symbols = True)
-  ```
-
-11.  Create another normal code cell
-   
-  There copy the code :
-
-  ```
-  particles_box.solution
-  ```
-
-## Explication on how to run all:
-
-
-0. (If you are on colab) Connect to the colab runner of python code, is on the right above part
-
-1. Run the first line
-
-2. The second has almost all the explanations things so....
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-3. Run the THIRD line for SHOWING THE SYMBOL.
-
-  There are some parameters, you can use here (Inside the "()", copy these lines):
-
-  "left_symbols = True, " : Says how much symbols are left to finish
-
-  "loading_square = True, " : In the right bottom part shows a constructing square by each run of this line
-
-
-4. Run the LAST line to see SOLUTION.
-
-
-   
+10. **Run the cells in order:** run the setup cells once, then alternate running `make_round(...)` and `solution` for each flashcard.
