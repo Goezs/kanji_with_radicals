@@ -5,10 +5,10 @@ A Python-based, Anki-style flashcard study tool for learning Japanese **kanji, r
 ## Preview
 
 ### Question Card
-![Question Card](/showed_question.png)
+![Question Card](/assets/showed_question.png)
 
 ### Answer Card
-![Answer Card](/showed_answer.png)
+![Answer Card](/assets/showed_answer.png)
 
 ---
 
