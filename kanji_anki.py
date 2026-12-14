@@ -424,11 +424,11 @@ class SymbolBox(object):
 
     split_str = "\n"
     if self.filter == 0:
-      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/main/data/basic_symbols.csv"
+      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/refs/heads/main/data/basic_symbols.csv"
     elif self.filter == 5:
-      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/main/data/cleared_vocabulary1.csv"
+      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/refs/heads/main/data/vocabulary.csv"
     else:
-      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/main/data/Kanji.csv"
+      url = "https://raw.githubusercontent.com/Goezs/kanji_with_radicals/refs/heads/main/data/Kanji.csv"
 
     webpage = urllib.request.urlopen(url)
 
